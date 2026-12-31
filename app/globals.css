@@ -1,0 +1,449 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * SaveIt Design System — Cobalt Studio
+ *
+ * Pure White ground:   #FFFFFF  (primary canvas, crisp & luminous)
+ * Cool Studio tile:    #F3F6FB  (subtle bento cards, closed accordions)
+ * Deep Ink:            #0B1221  (headings, footer ground, high-contrast copy)
+ * Electric Cobalt:     #2563EB  (hero, primary CTAs, active rings, brand mark)
+ * Amber-Gold Spark:    #F59E0B  (logo accent, micro-sparks, subtle highlights)
+ *
+ * RGB channel vars ensure every Tailwind v3 /opacity modifier compiles cleanly.
+ */
+:root {
+  /* Surfaces & Backgrounds */
+  --paper: #ffffff;
+  --paper-rgb: 255 255 255;
+  --tile: #f3f6fb;
+  --tile-rgb: 243 246 251;
+  --white: #ffffff;
+  --white-hover: #f8fafc;
+  --chip: #eef2f8;
+  --chip-rgb: 238 242 248;
+  --mist: #e5ecf5;
+  --mist-rgb: 229 236 245;
+  --cream: #fffbeb;
+  --cream-rgb: 255 251 235;
+
+  /* Ink & Text Hierarchy */
+  --ink-strong: #0b1221;
+  --ink-strong-rgb: 11 18 33;
+  --ink: #172033;
+  --ink-rgb: 23 32 51;
+  --ink-sub: #27344d;
+  --ink-sub-rgb: 39 52 77;
+  --ink-soft: #3d4c66;
+  --ink-soft-rgb: 61 76 102;
+  --ink-mute: #64748b;
+  --ink-mute-rgb: 100 116 139;
+
+  /* Borders & Lines */
+  --line: rgba(11, 18, 33, 0.09);
+  --line-soft: #e2e8f0;
+  --ledge: #cbd5e1;
+
+  /* Electric Cobalt Brand Scale */
+  --brand-950: #0b1221;
+  --brand-950-rgb: 11 18 33;
+  --brand-900: #0f172a;
+  --brand-900-rgb: 15 23 42;
+  --brand-800: #1e3a8a;
+  --brand-800-rgb: 30 58 138;
+  --brand-700: #1d4ed8;
+  --brand-700-rgb: 29 78 216;
+  --brand-600: #2563eb;
+  --brand-600-rgb: 37 99 235;
+  --brand-500: #3b82f6;
+  --brand-500-rgb: 59 130 246;
+  --brand-400: #60a5fa;
+  --brand-100: #dbeafe;
+  --brand-100-rgb: 219 234 254;
+  --brand-75: #eff6ff;
+  --brand-50: #f5f9ff;
+
+  /* Amber-Gold Spark Accent Scale */
+  --gold-400: #fbbf24;
+  --gold-400-rgb: 251 191 36;
+  --gold-500: #f59e0b;
+  --gold-500-rgb: 245 158 11;
+  --gold-600: #d97706;
+  --gold-600-rgb: 217 119 6;
+  --gold-700: #b45309;
+  --gold-700-rgb: 180 83 9;
+  --gold-100: #fef3c7;
+  --gold-100-rgb: 254 243 199;
+  --gold-50: #fffbeb;
+  --gold-50-rgb: 255 251 235;
+
+  /* Semantic Status */
+  --danger: #dc2626;
+  --danger-rgb: 220 38 38;
+  --danger-soft: #fef2f2;
+  --warning: #b45309;
+  --warning-rgb: 180 83 9;
+  --warning-soft: #fffbeb;
+
+  /* Dark Footer */
+  --foot-text: #f8fafc;
+  --foot-muted: #94a3b8;
+  --foot-line: rgba(248, 250, 252, 0.14);
+
+  /* Elevation */
+  --shadow-card: 0 0 0 1px var(--line), 0 18px 42px -28px rgba(15, 23, 42, 0.16);
+  --shadow-ui: 0 0 0 1px rgba(15, 23, 42, 0.08), 0 28px 56px -22px rgba(29, 78, 216, 0.28);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--paper);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--paper);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: var(--brand-100);
+    color: var(--brand-950);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--brand-600);
+    outline-offset: 3px;
+  }
+}
+
+/* Editorial Instrument Serif italic accent paired with Sora headings */
+.font-display-accent,
+.font-display-serif {
+  font-family: var(--font-serif), Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  font-size: 1.12em;
+  line-height: 0.98;
+}
+
+.heading-hero {
+  font-size: clamp(40px, 6.2vw, 68px);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.04;
+}
+
+.heading-section {
+  font-size: clamp(30px, 4.2vw, 48px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.06;
+  color: var(--ink-strong);
+}
+
+.heading-cta {
+  font-size: clamp(36px, 6vw, 76px);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.04;
+}
+
+.eyebrow {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--brand-600);
+}
+
+/* Signature crisp pill buttons */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 999px;
+  background-color: var(--brand-600);
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 12px 24px -10px rgba(37, 99, 235, 0.55);
+  transition: background-color 180ms ease, transform 140ms ease, box-shadow 180ms ease;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--brand-700);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 14px 28px -10px rgba(29, 78, 216, 0.6);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.btn-on-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 999px;
+  background-color: #ffffff;
+  color: var(--brand-700);
+  font-weight: 700;
+  box-shadow: 0 12px 28px -10px rgba(11, 18, 33, 0.3);
+  transition: background-color 180ms ease, transform 140ms ease;
+}
+
+.btn-on-dark:hover:not(:disabled) {
+  background-color: var(--brand-50);
+}
+
+.btn-on-dark:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 999px;
+  background-color: var(--white);
+  color: var(--ink-strong);
+  font-weight: 600;
+  box-shadow: 0 0 0 1px var(--line), 0 8px 20px -14px rgba(15, 23, 42, 0.22);
+  transition: background-color 180ms ease, transform 140ms ease, box-shadow 180ms ease;
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background-color: var(--tile);
+}
+
+.btn-ghost:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+/* Frosted navbar scrolled state */
+.nav-scrolled {
+  background-color: rgba(255, 255, 255, 0.88);
+  backdrop-filter: saturate(180%) blur(16px);
+  -webkit-backdrop-filter: saturate(180%) blur(16px);
+  border-bottom: 1px solid var(--line);
+}
+
+/* Luminous Electric Cobalt sky fading cleanly into pure white */
+.sky-gradient {
+  background: linear-gradient(
+    180deg,
+    #1d4ed8 0%,
+    #2563eb 28%,
+    #3b82f6 52%,
+    #93c5fd 74%,
+    #dbeafe 87%,
+    #ffffff 100%
+  );
+}
+
+.sky-patch {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    145deg,
+    #1e3a8a 0%,
+    #2563eb 48%,
+    #3b82f6 100%
+  );
+}
+
+.sky-patch::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.24) 1px, transparent 1px);
+  background-size: 8px 8px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.06) 100%);
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.06) 100%);
+}
+
+/* Pre-footer expanding cobalt/amber CTA */
+.kf-cta {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  border-radius: 999px;
+  background-color: #ffffff;
+  color: var(--brand-950);
+  transition: color 280ms ease;
+}
+
+.kf-cta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 240%;
+  aspect-ratio: 1;
+  border-radius: 999px;
+  background-color: var(--gold-400);
+  transform: scale(0);
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 0;
+}
+
+.kf-cta:hover::before {
+  transform: scale(1);
+}
+
+.kf-cta:hover {
+  color: var(--brand-950);
+}
+
+.kf-cta > * {
+  position: relative;
+  z-index: 1;
+}
+
+.kf-cta-badge {
+  background-color: var(--brand-600);
+  color: #ffffff;
+  transition: background-color 280ms ease, color 280ms ease, transform 280ms ease;
+}
+
+.kf-cta:hover .kf-cta-badge {
+  background-color: var(--brand-950);
+  color: var(--gold-400);
+  transform: rotate(12deg);
+}
+
+/* Footer link diamond reveal */
+.kf-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  transition: transform 200ms ease, color 200ms ease;
+}
+
+.kf-link::before {
+  content: "";
+  position: absolute;
+  left: -14px;
+  width: 6px;
+  height: 6px;
+  background-color: var(--gold-400);
+  border-radius: 4px 0;
+  transform: rotate(45deg) scale(0);
+  opacity: 0;
+  transition: transform 200ms ease, opacity 200ms ease;
+}
+
+.kf-link:hover {
+  transform: translateX(10px);
+  color: #ffffff;
+}
+
+.kf-link:hover::before {
+  transform: rotate(45deg) scale(1);
+  opacity: 1;
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 620ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Ambient float & botanical sway */
+@keyframes floatSlow {
+  0% {
+    transform: translateY(-5px) rotate(-2deg);
+  }
+  100% {
+    transform: translateY(6px) rotate(2deg);
+  }
+}
+
+.float-slow {
+  animation: floatSlow 6s ease-in-out infinite alternate;
+}
+
+@keyframes sway {
+  0% {
+    transform: rotate(-1.5deg);
+  }
+  100% {
+    transform: rotate(1.5deg);
+  }
+}
+
+.botany-sway {
+  transform-origin: bottom center;
+  animation: sway 9s ease-in-out infinite alternate;
+}
+
+/* Shimmer skeleton */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--tile) 25%,
+    #ffffff 50%,
+    var(--tile) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
+/* Reduced motion override */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal,
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .float-slow,
+  .botany-sway,
+  .skeleton {
+    animation: none;
+  }
+
+  .kf-cta::before,
+  .kf-link,
+  .kf-link::before,
+  .btn-primary,
+  .btn-on-dark,
+  .btn-ghost {
+    transition: none;
+  }
+}

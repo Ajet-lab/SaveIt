@@ -1,0 +1,17 @@
+services:
+  saveit:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: saveit
+    ports:
+      - "3000:3000"
+    environment:
+      - MAX_DOWNLOAD_MB=500
+      - EXTRACT_TIMEOUT_MS=30000
+      - DOWNLOAD_TIMEOUT_MS=120000
+      # Uncomment and mount your own Netscape-format cookies.txt if needed for IG/TikTok:
+      # - COOKIES_FILE=/app/cookies.txt
+    # volumes:
+    #   - ./cookies.txt:/app/cookies.txt:ro
+    restart: unless-stopped
